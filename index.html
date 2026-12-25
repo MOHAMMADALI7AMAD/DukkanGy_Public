@@ -4,113 +4,188 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>تحميل تطبيق دكنجي</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
     <style>
+        * { box-sizing: border-box; }
         body { 
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
-            background-color: #F5E9D8; 
+            font-family: 'Cairo', 'Segoe UI', Tahoma, sans-serif; 
+            background: linear-gradient(135deg, #F5E9D8 0%, #EAD7BC 100%);
             display: flex; 
             justify-content: center; 
             align-items: center; 
-            height: 100vh; 
+            min-height: 100vh; 
             margin: 0; 
+            padding: 20px;
             color: #333; 
         }
         .container { 
             background: white; 
-            padding: 40px 30px; 
-            border-radius: 20px; 
-            box-shadow: 0 10px 30px rgba(0,0,0,0.1); 
+            padding: 32px 28px 28px; 
+            border-radius: 24px; 
+            box-shadow: 0 20px 50px rgba(141, 75, 56, 0.15); 
             text-align: center; 
-            max-width: 400px; 
-            width: 90%; 
+            max-width: 420px; 
+            width: 100%; 
+            position: relative;
+            overflow: hidden;
+        }
+        .container::before {
+            content: "";
+            position: absolute;
+            top: 0; right: 0; left: 0;
+            height: 6px;
+            background: linear-gradient(90deg, #8D4B38, #C97B5A, #8D4B38);
         }
         .logo { 
-            width: 120px; 
-            height: 120px; 
-            border-radius: 35px; 
+            width: 96px; 
+            height: 96px; 
+            border-radius: 28px; 
             object-fit: cover; 
-            margin-bottom: 20px; 
-            box-shadow: 0 5px 15px rgba(0,0,0,0.1); 
-            border: 2px solid #F5E9D8;
+            margin-bottom: 16px; 
+            box-shadow: 0 8px 24px rgba(141, 75, 56, 0.25); 
+            border: 3px solid #fff;
+            background: #F5E9D8;
         }
         h1 { 
             color: #8D4B38; 
-            font-size: 24px; 
-            margin-bottom: 10px; 
+            font-size: 22px; 
+            font-weight: 900; 
+            margin: 0 0 6px; 
+            line-height: 1.3;
         }
-        p { 
-            color: #666; 
-            font-size: 15px; 
-            margin-bottom: 30px; 
-            line-height: 1.6; 
+        .subtitle { 
+            color: #6b6b6b; 
+            font-size: 14px; 
+            margin: 0 0 20px; 
+            line-height: 1.7; 
+            font-weight: 400;
         }
-        /* ✅ تنسيق زر التحميل */
+
+        .app-meta {
+            display: flex;
+            justify-content: center;
+            gap: 18px;
+            margin-bottom: 22px;
+            padding: 10px 14px;
+            background: #FAF5EE;
+            border-radius: 12px;
+            font-size: 12px;
+            color: #7a6a5c;
+        }
+        .app-meta span {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-weight: 600;
+        }
+        .app-meta svg {
+            width: 14px;
+            height: 14px;
+            color: #8D4B38;
+        }
+
         .download-btn { 
-            background-color: #8D4B38; 
-            color: white !important; 
-            padding: 15px 30px; 
+            background: linear-gradient(135deg, #8D4B38 0%, #A85A42 100%);
+            color: #fff !important; 
+            padding: 16px 28px; 
             border: none; 
-            border-radius: 50px; 
-            font-size: 18px; 
-            font-weight: bold; 
+            border-radius: 16px; 
+            font-family: 'Cairo', sans-serif;
+            font-size: 17px; 
+            font-weight: 700; 
             text-decoration: none !important; 
-            display: inline-block; 
-            transition: transform 0.2s, background-color 0.2s; 
-            box-shadow: 0 4px 15px rgba(141, 75, 56, 0.3); 
+            display: flex; 
+            align-items: center; 
+            justify-content: center;
+            gap: 12px; 
+            width: 100%;
+            transition: transform 0.15s, box-shadow 0.15s, filter 0.15s;
+            box-shadow: 0 8px 20px rgba(141, 75, 56, 0.35);
             cursor: pointer;
+            position: relative;
         }
         .download-btn:hover { 
-            background-color: #6e392b; 
             transform: translateY(-2px); 
+            box-shadow: 0 12px 28px rgba(141, 75, 56, 0.45);
+            filter: brightness(1.05);
         }
+        .download-btn:active { transform: translateY(0); }
+        .download-btn .icon-dl {
+            width: 22px;
+            height: 22px;
+            flex-shrink: 0;
+        }
+        .download-btn .badge {
+            background: rgba(255,255,255,0.2);
+            padding: 2px 8px;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+        }
+
         .instructions { 
-            margin-top: 25px; 
+            margin-top: 16px; 
             font-size: 12px; 
-            color: #999; 
-            line-height: 1.5;
+            color: #8a8a8a; 
+            line-height: 1.8;
+            text-align: center;
         }
-        .vpn-note {
-            background-color: #fff3cd;
-            color: #856404;
-            padding: 12px;
-            border-radius: 10px;
-            font-size: 13px;
-            font-weight: bold;
-            margin-top: 25px;
-            border: 1px solid #ffeeba;
+        .instructions strong { color: #8D4B38; }
+
+        .divider {
+            margin: 22px 0 18px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #e0d0bc, transparent);
+            position: relative;
+        }
+        .divider::after {
+            content: "أو";
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            padding: 0 12px;
+            font-size: 11px;
+            color: #b0a090;
+            font-weight: 600;
+        }
+
+        .vendor-btn {
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 8px;
-            line-height: 1.5;
+            gap: 10px;
+            background: #FAF5EE;
+            color: #8D4B38 !important;
+            padding: 13px 20px;
+            border-radius: 14px;
+            border: 1.5px solid #E8D9C4;
+            font-family: 'Cairo', sans-serif;
+            font-size: 14px;
+            font-weight: 700;
+            text-decoration: none !important;
+            width: 100%;
+            transition: all 0.2s;
         }
+        .vendor-btn:hover {
+            background: #F5E9D8;
+            border-color: #8D4B38;
+            transform: translateY(-1px);
+        }
+        .vendor-btn svg { width: 18px; height: 18px; }
+
         .privacy-link {
-            margin-top: 15px; 
-            margin-bottom: 20px; 
-            text-align: center;
+            margin-top: 18px;
+            font-size: 12px;
+            color: #999;
         }
         .privacy-link a {
             color: #8D4B38; 
             text-decoration: underline; 
-            font-size: 14px; 
-            font-weight: bold;
-        }
-        /* ✅ رابط مخفي وهادئ للموردين في الأسفل */
-        .vendor-link {
-            margin-top: 20px;
-            border-top: 1px dashed #e0d0bc;
-            padding-top: 15px;
-            text-align: center;
-        }
-        .vendor-link a {
-            color: #888;
-            text-decoration: none;
-            font-size: 12px;
-            transition: color 0.2s;
-        }
-        .vendor-link a:hover {
-            color: #8D4B38;
-            text-decoration: underline;
+            font-weight: 600;
         }
     </style>
 </head>
@@ -119,42 +194,59 @@
         <img src="icon.png" alt="شعار دكنجي" class="logo">
         
         <h1>دكنجي - طلباتك أقرب</h1>
-        
-        <p>حمّل التطبيق الآن واستمتع بأفضل تجربة للطلبات المخصصة، كل ما تحتاجه في مكان واحد.</p>
-        
-        <!-- ✅ رابط التحميل الأساسي (تمت إضافة id) -->
-        <a href="https://patient-bonus-c316.mhmdamen.workers.dev/https://github.com/MOHAMMADALI7AMAD/DukkanGy_Public/releases/download/v1.10.26/DukkanGy_v1.10.26.apk" class="download-btn" id="main-download-btn">تحميل التطبيق</a>
-        
-        <div class="instructions">
-            قد يطلب منك المتصفح السماح بتثبيت التطبيقات.<br>
-            اضغط على "تنزيل" ثم "فتح" لتثبيت التطبيق.
+        <p class="subtitle">حمّل التطبيق الآن واستمتع بأفضل تجربة للطلبات المخصصة</p>
+
+        <div class="app-meta">
+            <span>
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85-.29-.15-.65-.06-.83.22l-1.88 3.24c-2.86-1.21-6.08-1.21-8.94 0L5.65 5.67c-.19-.29-.58-.38-.87-.2-.28.18-.37.54-.22.83L6.4 9.48C3.3 11.25 1.28 14.44 1 18h22c-.28-3.56-2.3-6.75-5.4-8.52z"/></svg>
+                Android 6.0+
+            </span>
+            <span>
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
+                v1.10.26
+            </span>
+            <span>
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+                مجاني
+            </span>
         </div>
+
+        <a href="https://patient-bonus-c316.mhmdamen.workers.dev/https://github.com/MOHAMMADALI7AMAD/DukkanGy_Public/releases/download/v1.10.26/DukkanGy_v1.10.26.apk" 
+           class="download-btn" id="main-download-btn">
+            <svg class="icon-dl" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z"/>
+            </svg>
+            <span>تحميل التطبيق</span>
+            <span class="badge">APK</span>
+        </a>
+
+        <div class="instructions">
+            سيطلب المتصفح السماح بتثبيت التطبيقات<br>
+            اضغط <strong>«تنزيل»</strong> ثم <strong>«فتح»</strong>
+        </div>
+
+        <div class="divider"></div>
+
+        <a href="https://patient-bonus-c316.mhmdamen.workers.dev/https://github.com/MOHAMMADALI7AMAD/DukkanGy_Public/releases/download/DukkanGy_Entry_v1.4.8/DukkanGy_Entry_v1.4.8.apk" 
+           class="vendor-btn" id="vendor-download-btn">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M20 4H4v2h16V4zm1 10v-2l-1-5H4l-1 5v2h1v6h10v-6h4v6h2v-6h1zm-9 4H6v-4h6v4z"/>
+            </svg>
+            <span>أنا صاحب متجر — تحميل تطبيق التاجر</span>
+        </a>
 
         <div class="privacy-link">
             <a href="https://mohammadali7amad.github.io/DukkanGy_Public/DukkanGy_Privacy.html" target="_blank">
-                أضغط هنا للاطلاع على "سياسة الخصوصية الخاصة بتطبيق دكنجي"
-            </a>
-        </div>
-
-        <!-- ✅ رابط تطبيق الإدخال محدث برقم الإصدار الجديد (تمت إضافة id) -->
-        <div class="vendor-link">
-            <a href="https://patient-bonus-c316.mhmdamen.workers.dev/https://github.com/MOHAMMADALI7AMAD/DukkanGy_Public/releases/download/DukkanGy_Entry_v1.4.8/DukkanGy_Entry_v1.4.8.apk" id="vendor-download-btn">
-                هل أنت صاحب متجر؟ اضغط هنا لتحميل تطبيق التاجر
+                سياسة الخصوصية
             </a>
         </div>
     </div>
 
 <script>
-  // رابط الـ Worker الخاص بك
   const workerUrl = "https://dukkangy-visitors-notifications.mhmdamen.workers.dev/";
-
-  // 1. تتبع الزيارة (يعمل بمجرد فتح الصفحة)
   fetch(workerUrl).catch(e => console.error("خطأ في تتبع الزيارة", e));
 
-  // 2. تتبع التحميلات
   document.addEventListener('DOMContentLoaded', () => {
-      
-      // تتبع زر تحميل العملاء
       const mainBtn = document.getElementById('main-download-btn');
       if (mainBtn) {
           mainBtn.addEventListener('click', () => {
@@ -162,8 +254,6 @@
                   .catch(e => console.error("خطأ في تتبع التحميل", e));
           });
       }
-
-      // تتبع زر تحميل التجار
       const vendorBtn = document.getElementById('vendor-download-btn');
       if (vendorBtn) {
           vendorBtn.addEventListener('click', () => {
@@ -173,6 +263,5 @@
       }
   });
 </script>
-    
 </body>
 </html>
